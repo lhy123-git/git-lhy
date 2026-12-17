@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>新增图书</title>
+    <style>
+        body { font-family: "Microsoft YaHei", sans-serif; margin: 24px; background: #f5f6f8; }
+        .box { background: #fff; padding: 20px; border-radius: 6px; max-width: 420px; }
+        p { margin: 10px 0; }
+        label { display: inline-block; width: 70px; }
+        input, select { padding: 6px; width: 220px; }
+        .msg { padding: 8px 12px; margin-bottom: 12px; border-radius: 4px; }
+        .success { background: #e6f7e6; color: #237a23; }
+        .error { background: #fdecea; color: #c0392b; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h3>新增图书</h3>
+        {% if messages %}
+            {% for m in messages %}
+                <div class="msg {{ m.tags }}">{{ m }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="post" action="{% url 'book_add' %}">
+            {% csrf_token %}
+            <p><label>书名</label><input type="text" name="title" required></p>
+            <p><label>作者</label><input type="text" name="author" required></p>
+            <p><label>ISBN</label><input type="text" name="isbn" required></p>
+            <p><label>分类</label>
+                <select name="category">
+                    <option value="计算机">计算机</option>
+                    <option value="文学">文学</option>
+                    <option value="历史">历史</option>
+                    <option value="科技">科技</option>
+                    <option value="其他">其他</option>
+                </select>
+            </p>
+            <p><label>馆藏数量</label><input type="number" name="total" min="1" value="1"></p>
+            <p>
+                <button type="submit">保存</button>
+                <a href="{% url 'book_list' %}">返回列表</a>
+            </p>
+        </form>
+    </div>
+</body>
+</html>
